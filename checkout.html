@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<section class="panel narrow"><a class="back" href="/">← ត្រឡប់ទៅហាង</a><div class="eyebrow">CHECKOUT</div><h1>បញ្ជាទិញរបស់អ្នក</h1><div class="summary"><span>{{product.name}}</span><strong>${{"%.2f"|format(product.price)}}</strong></div>
+<h2>💳 បង់ប្រាក់តាម KHQR</h2><p class="muted">ស្កេន QR ខាងក្រោម រួចបំពេញព័ត៌មាន និងផ្ញើ Screenshot បង់ប្រាក់។</p><img class="qr" src="{{qr}}" alt="JN TOP UP KHQR">
+<form action="/submit-order" method="post" enctype="multipart/form-data" class="form"><input type="hidden" name="product_id" value="{{product_id}}">
+<label>ឈ្មោះរបស់អ្នក</label><input name="customer" required placeholder="បញ្ចូលឈ្មោះ">
+<label>Telegram Username</label><input name="telegram" required placeholder="@username">
+<label>Screenshot បង់ប្រាក់</label><input type="file" name="receipt" accept="image/png,image/jpeg,image/webp" required>
+<p class="hint">⚠️ សូមពិនិត្យចំនួនទឹកប្រាក់ និងព័ត៌មានមុនផ្ញើ។ ការផ្ញើ Order មិនមានន័យថាបានបញ្ជាក់ការទូទាត់រួចទេ។</p><button class="primary full">ផ្ញើ Order ទៅ Admin →</button></form></section>{% endblock %}

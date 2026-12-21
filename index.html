@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><div class="eyebrow">WELCOME TO JN TOP UP</div><h1>ទិញ Telegram Premium<br><span>ងាយស្រួល និងរហ័ស</span></h1>
+<p>ជ្រើសរើសកញ្ចប់ដែលអ្នកចង់បាន បង់ប្រាក់តាម KHQR ហើយផ្ញើភស្តុតាងដើម្បីឲ្យ Admin ពិនិត្យ។</p>
+<div class="pills"><span>💳 KHQR / ABA</span><span>🔒 ការពារព័ត៌មាន</span><span>📦 តាមដាន Order</span></div></section>
+<section class="section"><div class="section-head"><div><div class="eyebrow">OUR PRODUCT</div><h2>⭐ Telegram Premium</h2></div><span class="small">ជ្រើសរើសកញ្ចប់</span></div>
+<div class="products">{% for pid,p in products.items() %}<article class="product"><div class="product-icon">⭐</div><h3>{{p.name}}</h3><div class="price">${{"%.2f"|format(p.price)}}</div><form method="post" action="/checkout"><input type="hidden" name="product_id" value="{{pid}}"><button class="primary">ទិញឥឡូវនេះ <span>→</span></button></form></article>{% endfor %}</div></section>
+<section class="steps"><h2>របៀបទិញ</h2><div class="step-grid"><div><b>01</b><h3>ជ្រើសរើសកញ្ចប់</h3><p>ជ្រើសរយៈពេល Premium ដែលអ្នកត្រូវការ។</p></div><div><b>02</b><h3>បង់ KHQR</h3><p>ស្កេន QR និងបង់តាម App ធនាគារ។</p></div><div><b>03</b><h3>ផ្ញើបង្កាន់ដៃ</h3><p>បញ្ចូលព័ត៌មាន និង Screenshot ដើម្បីឲ្យ Admin ពិនិត្យ។</p></div></div></section>
+<section class="support"><h2>ត្រូវការជំនួយ?</h2><p>ទាក់ទង Admin JN TOP UP ប្រសិនបើមានបញ្ហាជាមួយការបញ្ជាទិញ។</p><a href="https://t.me/" class="outline">ទាក់ទង Telegram</a></section>
+{% endblock %}
